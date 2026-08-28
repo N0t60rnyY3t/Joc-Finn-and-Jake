@@ -28,13 +28,12 @@ public class KillTracker {
 
     private KillTracker() {}
 
-    public static KillTracker getInstance() {
+    public static synchronized KillTracker getInstance() {
         if (instance == null) instance = new KillTracker();
         return instance;
     }
 
-    /** Reseteaza toate contoarele (la inceput de joc nou) */
-    public static void reset() {
+    public static synchronized void reset() {
         instance = new KillTracker();
     }
 

@@ -64,7 +64,8 @@ public class DataBaseManager {
         return dbConnection.getConnection();
     }
 
-    public void shutdown() {
+    //just in case - nu mai tin minte de ce am scris metoda asta
+    public synchronized void shutdown() {
         dbConnection.closeConnection();
         instance = null;
         System.out.println("[DB] DatabaseManager oprit.");

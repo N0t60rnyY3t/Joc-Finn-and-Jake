@@ -10,7 +10,7 @@ public class AudioManager {
 
     private static AudioManager instance;
 
-    public static AudioManager getInstance() {
+    public static synchronized AudioManager getInstance() {
         if (instance == null) instance = new AudioManager();
         return instance;
     }
