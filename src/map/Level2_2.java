@@ -168,7 +168,16 @@ public class Level2_2 extends State {
             }
         }
 
-        if (levelComplete) return;
+        // După moartea Lich-ului păstrăm ecranul de victorie pentru câteva frame-uri,
+        // apoi trecem la scoreboard. Nu putem ieși imediat din update(), deoarece
+        // victoryTimer trebuie să ajungă la VICTORY_DISPLAY.
+        if (levelComplete) {
+            victoryTimer++;
+            if (victoryTimer >= VICTORY_DISPLAY) {
+                game.setCurrentState(new states.ScoreBoardState(game));
+            }
+            return;
+        }
 
         // Update playeri intotdeauna
         finn.update(toPlatformTileList(), emptyDoors(), emptyLava(), emptyChests());
