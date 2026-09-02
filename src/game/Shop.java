@@ -59,6 +59,11 @@ public class Shop {
     }
 
     public void handleKey(int keyCode) {
+        // Acopera cazul in care Hardcore este activat cat timp shop-ul era deja deschis.
+        if (main.Game.hardcoreMode) {
+            open = false;
+            return;
+        }
         if (!open) return;
 
         if (keyCode == KeyEvent.VK_UP || keyCode == KeyEvent.VK_W) {
@@ -96,6 +101,10 @@ public class Shop {
     }
 
     public void draw(Graphics g) {
+        if (main.Game.hardcoreMode) {
+            open = false;
+            return;
+        }
         if (!open) return;
 
         int panelW = 420;

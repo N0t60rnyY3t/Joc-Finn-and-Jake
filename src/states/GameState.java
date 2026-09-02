@@ -57,6 +57,12 @@ public class GameState extends State {
         this.finnLogic = new Finn(100, 2000);
         this.jakeLogic = new Jake(160, 2000);
 
+        // Level 1-1 trebuie sa respecte aceeasi regula ca toate celelalte niveluri.
+        if (Game.hardcoreMode) {
+            this.finnLogic.setHealth(1);
+            this.jakeLogic.setHealth(1);
+        }
+
         game.setFinn(this.finnLogic);
         game.setJake(this.jakeLogic);
 

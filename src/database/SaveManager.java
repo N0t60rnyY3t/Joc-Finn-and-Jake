@@ -141,6 +141,11 @@ public class SaveManager {
     }
 
     public void saveProgress(int level) {
+        // Progresul unei rulari Hardcore nu trebuie sa modifice progresul normal.
+        if (main.Game.hardcoreMode) {
+            System.out.println("[SaveManager] Progresul persistent este dezactivat in Hardcore Mode!");
+            return;
+        }
         try (PrintWriter out = new PrintWriter("unlocked_level.txt")) {
             out.println(level);
             System.out.println("[SaveManager] Progres global salvat: nivel deblocat = " + level);

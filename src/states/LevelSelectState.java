@@ -24,7 +24,13 @@ public class LevelSelectState extends State {
     public LevelSelectState(Game game) {
         super(game);
 
-        Game.unlockedLevel = new database.SaveManager().loadProgress();
+        // In Hardcore nu folosim progresul persistent si nu permitem alegerea unui
+        // nivel deja deblocat. Rularea poate incepe doar de la Level 1-1.
+        if (Game.hardcoreMode) {
+            Game.unlockedLevel = 1;
+        } else {
+            Game.unlockedLevel = new database.SaveManager().loadProgress();
+        }
 
         levelBtns = new Rectangle[] {
                 new Rectangle(350, 130, 600, 60),
@@ -52,7 +58,7 @@ public class LevelSelectState extends State {
         for (int i = 0; i < levelBtns.length; i++) {
             Rectangle btn = levelBtns[i];
 
-            if (i + 1 <= Game.unlockedLevel) {
+            if (isLevelAvailable(i + 1)) {
                 g.setColor(Color.DARK_GRAY);
                 g.fillRect(btn.x, btn.y, btn.width, btn.height);
                 g.setColor(Color.WHITE);
@@ -72,27 +78,27 @@ public class LevelSelectState extends State {
     public void handleMouseClick(int mx, int my) {
 
         // LEVEL 1-1
-        if (levelBtns[0].contains(mx, my) && Game.unlockedLevel >= 1) {
+        if (levelBtns[0].contains(mx, my) && isLevelAvailable(1)) {
             game.setCurrentState(new GameState(game));
         }
 
         // LEVEL 1-2
-        if (levelBtns[1].contains(mx, my) && Game.unlockedLevel >= 2) {
+        if (levelBtns[1].contains(mx, my) && isLevelAvailable(2)) {
             game.setCurrentState(new Level1_2(game));
         }
 
         // LEVEL 1-3
-        if (levelBtns[2].contains(mx, my) && Game.unlockedLevel >= 3) {
+        if (levelBtns[2].contains(mx, my) && isLevelAvailable(3)) {
             game.setCurrentState(new Level1_3(game));
         }
 
         // LEVEL 2-1
-        if (levelBtns[3].contains(mx, my) && Game.unlockedLevel >= 4) {
+        if (levelBtns[3].contains(mx, my) && isLevelAvailable(4)) {
             game.setCurrentState(new Level2_1(game));
         }
 
         // LEVEL 2-2
-        if (levelBtns[4].contains(mx, my) && Game.unlockedLevel >= 5) {
+        if (levelBtns[4].contains(mx, my) && isLevelAvailable(5)) {
             game.setCurrentState(new Level2_2(game));
         }
     }
@@ -101,7 +107,7 @@ public class LevelSelectState extends State {
         boolean hover = false;
 
         for (int i = 0; i < levelBtns.length; i++) {
-            if (levelBtns[i].contains(mx, my) && Game.unlockedLevel >= i + 1) {
+            if (levelBtns[i].contains(mx, my) && isLevelAvailable(i + 1)) {
                 hover = true;
                 break;
             }
@@ -110,5 +116,10 @@ public class LevelSelectState extends State {
         game.getCanvas().setCursor(hover
                 ? Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
                 : Cursor.getDefaultCursor());
+    }
+
+    private boolean isLevelAvailable(int level) {
+        return (!Game.hardcoreMode && level <= Game.unlockedLevel)
+                || (Game.hardcoreMode && level == 1);
     }
 }
